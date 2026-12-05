@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orderly — Rachael Rizkallah</title>
+<meta name="description" content="Rachael Rizkallah — graphic designer based in Oakland, California.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--u:min(1px,calc(100vw / 1512));--side:max(7vw,20px);--olive:#3d4828;--cream:#f4ebd3;--navy:#26415e;--slate:#5c7086;--ink:#3d4828}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:300 20px/24px "Fraunces",serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 0,"WONK" 0;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.ws{font-family:"Work Sans",sans-serif;font-weight:400;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header: the earlier design — logo left, menu centred, icons right; sticky, shrinks on scroll */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:34px var(--side);transition:box-shadow .25s,padding .25s}
+.hdr.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.05);padding-block:14px}
+.hdr .logo img{height:66px;width:auto;transition:height .25s}
+.hdr.scrolled .logo img{height:50px}
+.hdr nav{display:flex;gap:clamp(20px,6vw,90px)}
+.hdr nav a{font:400 12.5px "Work Sans",sans-serif;letter-spacing:.16em;padding:12px 0;border-bottom:1.5px solid transparent;color:var(--ink)}
+.hdr nav a:hover,.hdr nav a[aria-current]{border-color:var(--olive)}
+.hdr .soc{display:flex;gap:16px;justify-content:flex-end;align-items:center}
+.hdr .soc a{display:grid;place-items:center;width:28px;height:28px}
+.hdr .soc img{width:100%;height:100%}
+@media(max-width:760px){
+ .hdr{grid-template-columns:1fr auto;row-gap:8px;padding-block:20px 14px}
+ .hdr nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px}
+ .hdr .logo img{height:48px}.hdr.scrolled .logo img{height:40px}
+ .hdr nav a{padding:6px 0;font-size:12px}
+ .hdr .soc a{width:24px;height:24px}
+}
+
+/* next project + footer (exact) */
+.next{background:var(--cream);height:calc(132*var(--u));min-height:84px;position:relative}
+.next a{position:absolute;right:calc(72*var(--u));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(30*var(--u));font-size:20px;line-height:24px;letter-spacing:.015em;color:var(--olive)}
+.next a img{width:41px;height:14px;transition:transform .2s}
+.next a:hover img{transform:translateX(6px)}
+.ftr{background:var(--olive);color:var(--cream);text-align:center;height:calc(354*var(--u));min-height:300px;position:relative}
+.ftr nav a{position:absolute;left:0;right:0;font:400 14px/14px "Fraunces",serif;letter-spacing:.12em}
+.ftr nav a span{padding:4px 2px}
+.ftr nav a:hover span{text-decoration:underline;text-underline-offset:4px}
+.ftr img{position:absolute;left:50%;width:29px;height:49px;transform:translateX(-50%)}
+.ftr p{position:absolute;left:0;right:0;margin:0;font:400 10px/14px "Work Sans",sans-serif;letter-spacing:.035em}
+
+/* image bands: every image sits exactly where it does in the PDF */
+.band{position:relative;width:100%}
+.band>*{position:absolute}
+.band img{width:100%;height:100%;object-fit:cover}
+.band .plus{display:flex;align-items:center;justify-content:center;font-size:max(20px,calc(40*var(--u)));line-height:1;color:var(--olive)}
+.zoom{cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid var(--olive);outline-offset:-3px}
+
+/* text blocks: lines break exactly where they do in the PDF */
+.tb{text-align:center;position:relative}
+.tb p{margin:0}
+.tb .ln{display:block;white-space:nowrap}
+.lab{font:600 16px/16px "Work Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tb .lk{display:inline-block;font:400 11px/11px "Work Sans",sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.tb .lk:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+/* ---------- phones ---------- */
+@media (max-width:759px){
+ :root{--u:calc(100vw / 1512)}
+ .tb{padding:0 22px;transform:none!important}
+ .tb .ln{display:inline;white-space:normal}
+ .tb .ln::after{content:" "}
+ .tb p{font-size:18px;line-height:26px}
+ .tb .li+.li{margin-top:0!important}
+ .tb .lab{font-size:14px;line-height:16px}
+ .band.m{aspect-ratio:auto!important;display:grid;grid-template-columns:repeat(var(--mc),minmax(0,1fr));gap:8px;padding:0 8px}
+ .band.m.full{padding:0;gap:0}
+ .band.m>*{position:static;width:auto!important;height:auto!important}
+ .band.m img{height:auto;object-fit:contain}
+ .next a{right:22px}
+}
+
+.lb{position:fixed;inset:0;z-index:100;background:#1c1f13;color:#f4ebd3;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(3vw,14px)}
+.lb-count{font:400 13px "Work Sans",sans-serif;letter-spacing:.14em}
+.lb button{background:none;border:0;color:inherit;cursor:pointer;font:300 30px/1 "Work Sans",sans-serif;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.lb button:hover{background:rgba(244,235,211,.12)}
+.lb button:focus-visible{outline:2px solid #f4ebd3;outline-offset:2px}
+.lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 max(72px,6vw) 18px;margin:0}
+.lb-slide img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);object-fit:contain}
+.lb-slide figcaption{font-size:16px;line-height:1.45;text-align:center;max-width:60ch}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{left:max(1.5vw,6px)}.lb-next{right:max(1.5vw,6px)}
+@media(max-width:600px){.lb-slide{padding:0 14px 70px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}}
+</style>
+</head>
+<body>
+<header class="hdr"><a class="logo" href="index.html" aria-label="Rachael Rizkallah Design Co — home"><img src="img/logo.png" alt="Rachael Rizkallah Design Co" width="132" height="66"></a><nav aria-label="Main"><a href="index.html" aria-current="page">PORTFOLIO</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav><div class="soc"><a href="#" aria-label="LinkedIn"><img src="img/icon-linkedin.png" alt=""></a><a href="#" aria-label="Behance"><img src="img/icon-behance.png" alt=""></a><a href="#" aria-label="Upwork"><img src="img/icon-upwork.png" alt=""></a></div></header>
+<main>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Orderly</h1>
+<div style="margin-top:calc(2*var(--u))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-46.jpg" alt="The Orderly wordmark on the brand’s signature blue" data-cap="The Orderly wordmark on the brand’s signature blue" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(58.52px,calc(266*var(--u)))"><section class="tb" style="transform:translateX(calc(3.84*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">ABOUT ORDERLY</h2><p style="margin-top:23px"><span class="ln">Orderly is an app that provides English</span><span class="ln">language instruction for non-English language</span><span class="ln">speakers who are looking for entry level jobs</span><span class="ln">within the restaurant or hospitality field.</span></p></section></div>
+<div style="margin-top:max(66.66px,calc(303*var(--u)))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-26.jpg" alt="Brand guidelines spreads: cover, table of contents, logos and about pages" data-cap="Brand guidelines spreads: cover, table of contents, logos and about pages" loading="lazy" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(62.92px,calc(286*var(--u)))"><section class="tb" style="transform:translateX(calc(3.61*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">PROJECT TYPE</h2><p class="li" style="margin-top:23px"><span class="ln">Branding</span></p><p class="li" style="margin-top:0px"><span class="ln">Visual &amp; Design Layout</span></p><p class="li" style="margin-top:0px"><span class="ln">Typography</span></p></section></div>
+<div style="margin-top:max(68.42px,calc(311*var(--u)))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-32.jpg" alt="Stationery set: letterhead, envelope and business cards" data-cap="Stationery set: letterhead, envelope and business cards" loading="lazy" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(58.52px,calc(266*var(--u)))"><section class="tb" style="transform:translateX(calc(3.82*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN CHALLENGE</h2><p style="margin-top:23px"><span class="ln">Create a brand identity for a tech company that</span><span class="ln">combines English language instruction with the</span><span class="ln">hospitality industry, balancing playful, youthful</span><span class="ln">energy with a refined, welcoming aesthetic.</span></p></section></div>
+<div style="margin-top:max(66.66px,calc(303*var(--u)))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-52.jpg" alt="Landing page on a laptop: “Your next shift starts here.”" data-cap="Landing page on a laptop: “Your next shift starts here.”" loading="lazy" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(46.2px,calc(210*var(--u)))"><section class="tb" style="transform:translateX(calc(3.88*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN PROCESS</h2><p style="margin-top:23px"><span class="ln">I started by creating a moodboard focused on a</span><span class="ln">playful, cheerful brand inspired by competitors</span><span class="ln">like Duolingo. From there, I created 15 logo</span><span class="ln">sketches and explored different color palettes.</span></p><p style="margin-top:24px"><span class="ln">Then, I created the logo, stationery set, app,</span><span class="ln">and landing page. For the final brand</span><span class="ln">guidelines, I revisited and refined my earlier</span><span class="ln">designs, updating the logo and color palette to</span><span class="ln">create the final brand identity we see today.</span></p></section></div>
+<div style="margin-top:max(47.3px,calc(215*var(--u)))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-40.jpg" alt="The Orderly logo mark as a stamp" data-cap="The Orderly logo mark as a stamp" loading="lazy" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(53.02px,calc(241*var(--u)))"><section class="tb" style="transform:translateX(calc(3.78*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN SOLUTION</h2><p style="margin-top:23px"><span class="ln">The brand guidelines revolve around Orderly’s</span><span class="ln">aesthetic that focuses on warmth, welcoming,</span><span class="ln">and bright, with a touch of refined elegance</span><span class="ln">that we get through the photography. They</span><span class="ln">straddle this line between playful and elegant.</span></p><p style="margin-top:59px;line-height:11px;font-size:11px"><a class="lk" href="#">CLICK HERE FOR FULL BRAND GUIDELINES</a></p></section></div>
+<div style="margin-top:max(53.24px,calc(242*var(--u)))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/orderly-12.jpg" alt="Orderly mobile app welcome screens" data-cap="Orderly mobile app welcome screens" loading="lazy" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
+<div style="margin-top:max(44.22px,calc(201*var(--u)))"><section class="tb" style="transform:translateX(calc(-1.45*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">TARGET AUDIENCE</h2><p class="li" style="margin-top:23px"><span class="ln">English Language Learners</span></p><p class="li" style="margin-top:0px"><span class="ln">Immigrants &amp; Refugees</span></p><p class="li" style="margin-top:0px"><span class="ln">Hospitality Industry Employers</span></p></section></div>
+<div style="margin-top:max(16.5px,calc(75*var(--u)))"><section class="tb" style="transform:translateX(calc(-1.44*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">SOFTWARE USED</h2><p class="li" style="margin-top:23px"><span class="ln">Adobe Illustrator</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe InDesign</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe Photoshop</span></p></section></div>
+<div style="height:max(45.32px,calc(206*var(--u)))"></div>
+<div class="next"><a href="breathe-right.html" aria-label="Next project: Breathe Right">Next Project <img src="img/arrow.png" alt="" width="41" height="14"></a></div>
+</main>
+<footer class="ftr"><nav aria-label="Footer"><a href="index.html" style="top:max(44.1px,calc(63*var(--u)))"><span>Portfolio</span></a><a href="about.html" style="top:max(75.6px,calc(108*var(--u)))"><span>About</span></a><a href="contact.html" style="top:max(106.4px,calc(152*var(--u)))"><span>Contact</span></a></nav><img src="img/monogram.png" alt="" style="top:max(126.48px,calc(204*var(--u)))"><p style="top:max(201.6px,calc(288*var(--u)))">Based in Oakland, California.<br>Born and raised in Montana.</p></footer>
+<script>
+{
+const zs=[...document.querySelectorAll('img.zoom')];
+if(zs.length){
+  const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image gallery');
+  lb.innerHTML='<div class="lb-top"><span class="lb-count"></span><button class="lb-x" aria-label="Close gallery">&times;</button></div><div class="lb-track"></div><button class="lb-prev" aria-label="Previous image">&#8592;</button><button class="lb-next" aria-label="Next image">&#8594;</button>';
+  document.body.appendChild(lb);
+  const track=lb.querySelector('.lb-track'),count=lb.querySelector('.lb-count');
+  zs.forEach((z,i)=>{
+    const f=document.createElement('figure');f.className='lb-slide';
+    const im=document.createElement('img');im.loading='lazy';im.src=z.currentSrc||z.src;im.alt=z.alt;
+    const c=document.createElement('figcaption');c.textContent=z.dataset.cap||z.alt;
+    f.append(im,c);track.appendChild(f);
+    z.tabIndex=0;z.setAttribute('role','button');z.setAttribute('aria-label','Open image: '+(z.dataset.cap||z.alt));
+    z.addEventListener('click',()=>open(i));
+    z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
+  });
+  const slides=[...track.children];let cur=0,last=null;
+  const upd=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);count.textContent=(cur+1)+' / '+slides.length};
+  const go=i=>{i=(i+slides.length)%slides.length;track.scrollTo({left:i*track.clientWidth,behavior:Math.abs(i-cur)>1?'auto':'smooth'})};
+  function open(i){last=document.activeElement;lb.classList.add('open');document.body.style.overflow='hidden';track.scrollLeft=i*track.clientWidth;upd();lb.querySelector('.lb-x').focus()}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+  track.addEventListener('scroll',upd,{passive:true});
+  lb.querySelector('.lb-x').onclick=close;
+  lb.querySelector('.lb-prev').onclick=()=>go(cur-1);
+  lb.querySelector('.lb-next').onclick=()=>go(cur+1);
+  track.addEventListener('click',e=>{if(e.target.classList.contains('lb-slide'))close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  window.addEventListener('resize',()=>{if(lb.classList.contains('open'))track.scrollLeft=cur*track.clientWidth});
+}
+const h=document.querySelector('.hdr');
+const onS=()=>h.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
