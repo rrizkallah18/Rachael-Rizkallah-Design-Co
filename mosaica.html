@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mosaica — Rachael Rizkallah</title>
 <meta name="description" content="Rachael Rizkallah — graphic designer based in Oakland, California.">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
-:root{--u:min(1px,calc(100vw / 1512));--side:max(7vw,20px);--olive:#3d4828;--cream:#f4ebd3;--navy:#26415e;--slate:#5c7086;--ink:#3d4828}
+:root{--u:min(1px,calc(100vw / 1512));--ug:var(--u);--t:clamp(.8px,calc(100vw / 1512),1px);--side:max(7vw,20px);--olive:#3d4828;--cream:#f4ebd3;--navy:#26415e;--slate:#5c7086;--ink:#3d4828}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:300 20px/24px "Fraunces",serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 0,"WONK" 0;overflow-x:clip}
+html{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:300 14px/21px "Fraunces",serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 0,"WONK" 0;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .ws{font-family:"Work Sans",sans-serif;font-weight:400;text-transform:uppercase}
@@ -24,8 +27,16 @@ a{color:inherit;text-decoration:none}
 .hdr .logo img{height:66px;width:auto;transition:height .25s}
 .hdr.scrolled .logo img{height:50px}
 .hdr nav{display:flex;gap:clamp(20px,6vw,90px)}
-.hdr nav a{font:400 12.5px "Work Sans",sans-serif;letter-spacing:.16em;padding:12px 0;border-bottom:1.5px solid transparent;color:var(--ink)}
-.hdr nav a:hover,.hdr nav a[aria-current]{border-color:var(--olive)}
+.hdr nav a{position:relative;font:400 12px "Work Sans",sans-serif;letter-spacing:.16em;padding:12px 0;color:var(--ink)}
+.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#787745;opacity:0;transition:opacity .15s}  /* underline: #787745 at 92% */
+.hdr nav a:hover::after,.hdr nav a[aria-current]::after,.hdr .has-sub:hover>a::after,.hdr .has-sub:focus-within>a::after{opacity:.92}
+/* Portfolio hover drop-down listing every project */
+.hdr .has-sub{position:relative;display:flex}
+.hdr .sub{position:absolute;top:100%;left:50%;min-width:200px;padding:14px 0 10px;background:#fff;border-radius:0 0 12px 12px;box-shadow:0 14px 28px rgba(61,72,40,.14);
+ opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s;display:flex;flex-direction:column;align-items:stretch}
+.hdr .has-sub:hover .sub,.hdr .has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s ease,transform .2s ease}
+.hdr nav .sub a{padding:11px 26px;white-space:nowrap;text-align:center;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.hdr nav .sub a::after{left:26px;right:26px;bottom:6px}
 .hdr .soc{display:flex;gap:16px;justify-content:flex-end;align-items:center}
 .hdr .soc a{display:grid;place-items:center;width:28px;height:28px}
 .hdr .soc img{width:100%;height:100%}
@@ -33,21 +44,53 @@ a{color:inherit;text-decoration:none}
  .hdr{grid-template-columns:1fr auto;row-gap:8px;padding-block:20px 14px}
  .hdr nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px}
  .hdr .logo img{height:48px}.hdr.scrolled .logo img{height:40px}
- .hdr nav a{padding:6px 0;font-size:12px}
- .hdr .soc a{width:24px;height:24px}
+ .hdr .soc{gap:6px}
+ .hdr .soc a{width:34px;height:34px;padding:5px}
 }
+
+/* compact header: once the header shrinks on scroll, the menu + socials fold into a drop-down on the right */
+.mbtn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;place-items:center;align-content:center;gap:5px;justify-self:end;border-radius:50%}
+.mbtn span{display:block;width:22px;height:2px;border-radius:2px;background:var(--olive);transition:transform .25s,opacity .2s}
+.mbtn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mbtn[aria-expanded=true] span:nth-child(2){opacity:0}
+.mbtn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mbtn:hover{background:rgba(61,72,40,.08)}
+.mbtn:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.dd{position:absolute;right:var(--side);top:100%;min-width:230px;background:var(--cream);border-radius:0 0 14px 14px;box-shadow:0 14px 30px rgba(61,72,40,.16);padding:10px 26px 22px;
+ opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
+.dd.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+.hdr .dd nav{display:flex;flex-direction:column;gap:0}
+.hdr .dd nav a{font:400 12px/1 "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);padding:16px 0;border-bottom:1px solid rgba(61,72,40,.15)}
+.hdr .dd nav a::after{display:none}
+.hdr .dd nav a:hover,.hdr .dd nav a[aria-current]{border-bottom-color:rgba(120,119,69,.92)}
+.hdr .dd nav a.pj{padding:12px 0 12px 18px;letter-spacing:.12em;border-bottom-color:rgba(61,72,40,.08);opacity:.85}
+.dd .dsoc{display:flex;gap:18px;padding-top:20px}
+.dd .dsoc a{display:block;width:26px;height:26px}
+.dd .dsoc img{width:100%;height:100%;display:block}
+@media(max-width:1100px){
+ .mbtn{display:grid}
+ .hdr>nav,.hdr>.soc{display:none}
+ .hdr,.hdr.scrolled{grid-template-columns:1fr auto;row-gap:0;padding-block:18px}
+ .hdr.scrolled{padding-block:10px}
+ .hdr .logo img{height:54px}.hdr.scrolled .logo img{height:44px}
+}
+@media(max-width:760px){.dd{right:0;left:0;border-radius:0;padding-inline:var(--side)}}
+@media(prefers-reduced-motion:reduce){.dd,.mbtn span{transition:none}}
 
 /* next project + footer (exact) */
 .next{background:var(--cream);height:calc(132*var(--u));min-height:84px;position:relative}
-.next a{position:absolute;right:calc(72*var(--u));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(30*var(--u));font-size:20px;line-height:24px;letter-spacing:.015em;color:var(--olive)}
-.next a img{width:41px;height:14px;transition:transform .2s}
-.next a:hover img{transform:translateX(6px)}
-.ftr{background:var(--olive);color:var(--cream);text-align:center;height:calc(354*var(--u));min-height:300px;position:relative}
-.ftr nav a{position:absolute;left:0;right:0;font:400 14px/14px "Fraunces",serif;letter-spacing:.12em}
-.ftr nav a span{padding:4px 2px}
-.ftr nav a:hover span{text-decoration:underline;text-underline-offset:4px}
-.ftr img{position:absolute;left:50%;width:29px;height:49px;transform:translateX(-50%)}
-.ftr p{position:absolute;left:0;right:0;margin:0;font:400 10px/14px "Work Sans",sans-serif;letter-spacing:.035em}
+.next a{position:absolute;right:calc(72*var(--u));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:calc(30*var(--u));font-size:15px;line-height:1.2;letter-spacing:.015em;color:var(--olive)}
+.next a svg{width:41px;height:14px;transition:transform .2s;flex:none}
+.next a:hover svg{transform:translateX(6px)}
+.ftr{background:var(--olive);color:var(--cream);text-align:center;height:calc(354*var(--u));min-height:250px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--fg,44px)}
+.ftr nav{display:flex;justify-content:center;gap:max(26px,calc(40*var(--u)))}
+.ftr nav a{font:300 14px/1 "Fraunces",serif;letter-spacing:.1em;padding:6px 0;margin-right:-.1em}
+.ftr nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.ftr img{display:block;width:max(34px,calc(51*var(--u)));height:auto;margin:-3px 0 3px}
+:root{--fg:max(28px,calc(44*var(--ug)))}
+.ftr p .br{display:none}
+@media(max-width:600px){.ftr p .br{display:block}}
+.ftr p{margin:0;padding:0 16px;font:400 9px/1.4 "Work Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase}
 
 /* image bands: every image sits exactly where it does in the PDF */
 .band{position:relative;width:100%}
@@ -61,22 +104,34 @@ a{color:inherit;text-decoration:none}
 .tb{text-align:center;position:relative}
 .tb p{margin:0}
 .tb .ln{display:block;white-space:nowrap}
-.lab{font:600 16px/16px "Work Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.tb .lk{display:inline-block;font:400 11px/11px "Work Sans",sans-serif;letter-spacing:.065em;text-transform:uppercase}
+.lab{font:600 14px/1 "Work Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tb .lk{display:inline-block;font:600 12px/1 "Work Sans",sans-serif;letter-spacing:.065em;text-transform:uppercase}
 .tb .lk:hover{text-decoration:underline;text-underline-offset:3px}
 
 
+/* ---------- tablets: calmer vertical rhythm, comfortable reading measure ---------- */
+@media (min-width:760px) and (max-width:1099px){
+ :root{--ug:calc(var(--u)*.5)}
+ .tb{padding:0 40px;transform:none!important}
+ .tb p{max-width:560px;margin-inline:auto}
+ .tb .ln{display:inline;white-space:normal}
+ .tb .ln::after{content:" "}
+ .tb .li .ln{display:block}.tb .li .ln::after{content:""}
+ .next{height:110px}
+ .next a{right:var(--side)}
+}
 /* ---------- phones ---------- */
 @media (max-width:759px){
- :root{--u:calc(100vw / 1512)}
+ :root{--u:calc(100vw / 1512);--ug:var(--u)}
  .tb{padding:0 22px;transform:none!important}
  .tb .ln{display:inline;white-space:normal}
  .tb .ln::after{content:" "}
- .tb p{font-size:18px;line-height:26px}
+ .tb p{font-size:14px;line-height:21px;max-width:36em;margin-inline:auto}
  .tb .li+.li{margin-top:0!important}
- .tb .lab{font-size:14px;line-height:16px}
+ .tb .lab{font-size:14px;line-height:1}
  .band.m{aspect-ratio:auto!important;display:grid;grid-template-columns:repeat(var(--mc),minmax(0,1fr));gap:8px;padding:0 8px}
  .band.m.full{padding:0;gap:0}
+ .band.m.half{padding:0 25%}
  .band.m>*{position:static;width:auto!important;height:auto!important}
  .band.m img{height:auto;object-fit:contain}
  .next a{right:22px}
@@ -100,28 +155,28 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<header class="hdr"><a class="logo" href="index.html" aria-label="Rachael Rizkallah Design Co — home"><img src="img/logo.png" alt="Rachael Rizkallah Design Co" width="132" height="66"></a><nav aria-label="Main"><a href="index.html" aria-current="page">PORTFOLIO</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav><div class="soc"><a href="#" aria-label="LinkedIn"><img src="img/icon-linkedin.png" alt=""></a><a href="#" aria-label="Behance"><img src="img/icon-behance.png" alt=""></a><a href="#" aria-label="Upwork"><img src="img/icon-upwork.png" alt=""></a></div></header>
+<header class="hdr"><a class="logo" href="index.html" aria-label="Rachael Rizkallah Design Co — home"><img src="img/logo.png" alt="Rachael Rizkallah Design Co" width="132" height="66"></a><nav aria-label="Main"><div class="has-sub"><a href="index.html" aria-current="page" aria-haspopup="true">PORTFOLIO</a><div class="sub"><a href="orderly.html">Orderly</a><a href="breathe-right.html">Breathe Right</a><a href="1951-coffee.html">1951 Coffee</a><a href="wild-california.html">Wild California</a><a href="mosaica.html">Mosaica</a><a href="bayma.html">Bayma</a></div></div><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav><div class="soc"><a href="https://www.linkedin.com/in/rachaelrizkallah" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/icon-linkedin.png" alt=""></a><a href="https://www.behance.net/rachaelrizkallah" target="_blank" rel="noopener" aria-label="Behance"><img src="img/icon-behance.png" alt=""></a><a href="https://www.upwork.com/freelancers/~011af6280ba62ff464?mp_source=share" target="_blank" rel="noopener" aria-label="Upwork"><img src="img/icon-upwork.png" alt=""></a></div><button class="mbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="dd"><span></span><span></span><span></span></button><div class="dd" id="dd"><nav aria-label="Menu"><a href="index.html" aria-current="page">PORTFOLIO</a><a class="pj" href="orderly.html">Orderly</a><a class="pj" href="breathe-right.html">Breathe Right</a><a class="pj" href="1951-coffee.html">1951 Coffee</a><a class="pj" href="wild-california.html">Wild California</a><a class="pj" href="mosaica.html">Mosaica</a><a class="pj" href="bayma.html">Bayma</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav><div class="dsoc"><a href="https://www.linkedin.com/in/rachaelrizkallah" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/icon-linkedin.png" alt=""></a><a href="https://www.behance.net/rachaelrizkallah" target="_blank" rel="noopener" aria-label="Behance"><img src="img/icon-behance.png" alt=""></a><a href="https://www.upwork.com/freelancers/~011af6280ba62ff464?mp_source=share" target="_blank" rel="noopener" aria-label="Upwork"><img src="img/icon-upwork.png" alt=""></a></div></div></header>
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mosaica</h1>
 <div style="margin-top:calc(2*var(--u))"><div class="band m full" style="aspect-ratio:1512/704;--mc:1"><img class="zoom" src="img/mosaica-40.jpg" alt="Mosaica on a record sleeve" data-cap="Mosaica on a record sleeve" decoding="async" style="left:0%;top:0%;width:100%;height:100%"></div></div>
-<div style="margin-top:max(63.58px,calc(289*var(--u)))"><section class="tb" style="transform:translateX(calc(-17.19*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">ABOUT MOSAICA</h2><p style="margin-top:34px"><span class="ln">The purpose of this project was to create</span><span class="ln">a typeface inspired by objects</span><span class="ln">in my environment.</span></p></section></div>
-<div style="margin-top:max(64.46px,calc(293*var(--u)))"><div class="band m full" style="aspect-ratio:1512/703;--mc:1"><img class="zoom" src="img/mosaica-46.jpg" alt="Household objects arranged to explore the first letterforms" data-cap="Household objects arranged to explore the first letterforms" loading="lazy" decoding="async" style="left:0.07%;top:0%;width:99.93%;height:100%"></div></div>
-<div style="margin-top:max(72.38px,calc(329*var(--u)))"><section class="tb" style="transform:translateX(calc(2.75*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">PROJECT TYPE</h2><p class="li" style="margin-top:23px"><span class="ln">Typography Design</span></p></section></div>
-<div style="margin-top:max(64.46px,calc(293*var(--u)))"><div class="band m" style="aspect-ratio:1512/774;--mc:1"><img class="zoom" src="img/mosaica-66.jpg" alt="Mosaica anatomy: x-height, cap height, ascender, baseline and more" data-cap="Mosaica anatomy: x-height, cap height, ascender, baseline and more" loading="lazy" decoding="async" style="left:4.83%;top:0%;width:90.41%;height:100%"></div></div>
-<div style="margin-top:max(50.16px,calc(228*var(--u)))"><section class="tb" style="transform:translateX(calc(5.85*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN CHALLENGE</h2><p style="margin-top:23px"><span class="ln">How do I create a typography system</span><span class="ln">from items founds within my household?</span><span class="ln">How do I then form them into glyphs that</span><span class="ln">are legible yet unique.</span></p></section></div>
-<div style="margin-top:max(97.46px,calc(443*var(--u)))"><div class="band m" style="aspect-ratio:1512/381;--mc:1"><img class="zoom" src="img/mosaica-24.jpg" alt="“typeface” set in Mosaica, showing the underlying grid" data-cap="“typeface” set in Mosaica, showing the underlying grid" loading="lazy" decoding="async" style="left:5.49%;top:0%;width:90.67%;height:100%"></div></div>
-<div style="margin-top:max(76.12px,calc(346*var(--u)))"><section class="tb" style="transform:translateX(calc(0.63*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN PROCESS</h2><p style="margin-top:23px"><span class="ln">First, I found five different items within my</span><span class="ln">household and formed the letters “a”, “s”, “h”</span><span class="ln">and “i”. Then, I selected my top two choices</span><span class="ln">and formed the word “adhesion” using</span><span class="ln">Adobe Illustrator and rectangles to</span><span class="ln">represent the shoes and plant.</span></p><p style="margin-top:24px"><span class="ln">I worked to slowly form the rest of the</span><span class="ln">alphabet, reworking the grid system to</span><span class="ln">make it as legible as possible. On the final</span><span class="ln">round of revisions, I created a grid system</span><span class="ln">and expanded my letter form to have 5 lines</span><span class="ln">between the baseline and the x-height.</span></p></section></div>
-<div style="margin-top:max(40.7px,calc(185*var(--u)))"><div class="band m" style="aspect-ratio:1512/701;--mc:1"><img class="zoom" src="img/mosaica-58.jpg" alt="The full Mosaica lowercase alphabet" data-cap="The full Mosaica lowercase alphabet" loading="lazy" decoding="async" style="left:14.35%;top:0%;width:71.3%;height:100%"></div></div>
-<div style="margin-top:max(41.58px,calc(189*var(--u)))"><section class="tb" style="transform:translateX(calc(1.49*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN SOLUTION</h2><p style="margin-top:23px"><span class="ln">The finalized typeface, Mosaica, is a grid</span><span class="ln">based, modular san serif type face.</span></p><p style="margin-top:24px"><span class="ln">Each letter is built geometrically out of</span><span class="ln">squares and/or rectangles using a grid</span><span class="ln">system. All glyphs are constructed around</span><span class="ln">the cross shaped counter and preserve</span><span class="ln">elements of the cross shape counter</span><span class="ln">throughout the typeface for consistency.</span></p><p style="margin-top:24px"><span class="ln">It is suitable for digital displays due to it’s</span><span class="ln">pixel nature or for text on grid-based crafts,</span><span class="ln">such as cross stitching, or mosaic tiling.</span></p></section></div>
-<div style="margin-top:max(38.28px,calc(174*var(--u)))"><div class="band m" style="aspect-ratio:1512/705;--mc:2"><img class="zoom" src="img/mosaica-32.jpg" alt="Mosaica poster" data-cap="Mosaica poster" loading="lazy" decoding="async" style="left:0%;top:0%;width:57.67%;height:100%"><img class="zoom" src="img/mosaica-36.jpg" alt="“good coffee” in Mosaica as floor tiling" data-cap="“good coffee” in Mosaica as floor tiling" loading="lazy" decoding="async" style="left:59.46%;top:0%;width:40.54%;height:99.86%"></div></div>
-<div style="margin-top:max(61.6px,calc(280*var(--u)))"><section class="tb" style="transform:translateX(calc(0.9*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">TARGET AUDIENCE</h2><p class="li" style="margin-top:23px"><span class="ln">Technology &amp; Software, Video</span></p><p class="li" style="margin-top:0px"><span class="ln">Game Industry, Energy Companies,</span></p><p class="li" style="margin-top:0px"><span class="ln">Electronic / Techno Music,</span></p><p class="li" style="margin-top:0px"><span class="ln">Switzerland / Swiss Airlines</span></p></section></div>
-<div style="margin-top:max(62.92px,calc(286*var(--u)))"><div class="band m" style="aspect-ratio:1512/702;--mc:2"><img class="zoom" src="img/mosaica-20.jpg" alt="Mosaica on a “gridlo” T-shirt" data-cap="Mosaica on a “gridlo” T-shirt" loading="lazy" decoding="async" style="left:0%;top:0%;width:40.74%;height:100%"><img class="zoom" src="img/mosaica-16.jpg" alt="“gridlo” energy brand billboard at a wind farm" data-cap="“gridlo” energy brand billboard at a wind farm" loading="lazy" decoding="async" style="left:42.2%;top:0%;width:57.8%;height:100%"></div></div>
-<div style="margin-top:max(66.66px,calc(303*var(--u)))"><section class="tb" style="transform:translateX(calc(0.36*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">SOFTWARE USED</h2><p class="li" style="margin-top:23px"><span class="ln">Adobe Illustrator</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe InDesign</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe Photoshop</span></p></section></div>
-<div style="margin-top:max(62.26px,calc(283*var(--u)))"><div class="band m" style="aspect-ratio:1512/702;--mc:2"><img class="zoom" src="img/mosaica-12.jpg" alt="Mosaica on a blood-drive bus" data-cap="Mosaica on a blood-drive bus" loading="lazy" decoding="async" style="left:0%;top:0%;width:67.46%;height:100%"><img class="zoom" src="img/mosaica-8.jpg" alt="Mosaica on Swiss football jerseys" data-cap="Mosaica on Swiss football jerseys" loading="lazy" decoding="async" style="left:68.92%;top:0%;width:31.08%;height:100%"></div></div>
-<div style="height:max(0px,calc(0*var(--u)))"></div>
-<div class="next"><a href="bayma.html" aria-label="Next project: Bayma">Next Project <img src="img/arrow.png" alt="" width="41" height="14"></a></div>
+<div style="margin-top:max(63.58px,calc(289*var(--ug)))"><section class="tb" style="transform:translateX(calc(-17.19*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">ABOUT MOSAICA</h2><p style="margin-top:26px"><span class="ln">The purpose of this project was to create</span><span class="ln">a typeface inspired by objects</span><span class="ln">in my environment.</span></p></section></div>
+<div style="margin-top:max(64.46px,calc(293*var(--ug)))"><div class="band m full" style="aspect-ratio:1512/703;--mc:1"><img class="zoom" src="img/mosaica-46.jpg" alt="Household objects arranged to explore the first letterforms" data-cap="Household objects arranged to explore the first letterforms" loading="lazy" decoding="async" style="left:0.07%;top:0%;width:99.93%;height:100%"></div></div>
+<div style="margin-top:max(72.38px,calc(329*var(--ug)))"><section class="tb" style="transform:translateX(calc(2.75*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">PROJECT TYPE</h2><p class="li" style="margin-top:17px"><span class="ln">Typography Design</span></p></section></div>
+<div style="margin-top:max(64.46px,calc(293*var(--ug)))"><div class="band m half" style="aspect-ratio:1512/387;--mc:1"><img class="zoom" src="img/mosaica-66.jpg" alt="Mosaica anatomy: x-height, cap height, ascender, baseline and more" data-cap="Mosaica anatomy: x-height, cap height, ascender, baseline and more" loading="lazy" decoding="async" style="left:27.43%;top:0%;width:45.21%;height:100%"></div></div>
+<div style="margin-top:max(50.16px,calc(228*var(--ug)))"><section class="tb" style="transform:translateX(calc(5.85*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN CHALLENGE</h2><p style="margin-top:17px"><span class="ln">How do I create a typography system</span><span class="ln">from items founds within my household?</span><span class="ln">How do I then form them into glyphs that</span><span class="ln">are legible yet unique.</span></p></section></div>
+<div style="margin-top:max(97.46px,calc(443*var(--ug)))"><div class="band m half" style="aspect-ratio:1512/190.5;--mc:1"><img class="zoom" src="img/mosaica-24.jpg" alt="“typeface” set in Mosaica, showing the underlying grid" data-cap="“typeface” set in Mosaica, showing the underlying grid" loading="lazy" decoding="async" style="left:28.16%;top:0%;width:45.34%;height:100%"></div></div>
+<div style="margin-top:max(76.12px,calc(346*var(--ug)))"><section class="tb" style="transform:translateX(calc(0.63*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN PROCESS</h2><p style="margin-top:17px"><span class="ln">First, I found five different items within my</span><span class="ln">household and formed the letters “a”, “s”, “h”</span><span class="ln">and “i”. Then, I selected my top two choices</span><span class="ln">and formed the word “adhesion” using</span><span class="ln">Adobe Illustrator and rectangles to</span><span class="ln">represent the shoes and plant.</span></p><p style="margin-top:18px"><span class="ln">I worked to slowly form the rest of the</span><span class="ln">alphabet, reworking the grid system to</span><span class="ln">make it as legible as possible. On the final</span><span class="ln">round of revisions, I created a grid system</span><span class="ln">and expanded my letter form to have 5 lines</span><span class="ln">between the baseline and the x-height.</span></p></section></div>
+<div style="margin-top:max(40.7px,calc(185*var(--ug)))"><div class="band m" style="aspect-ratio:1512/701;--mc:1"><img class="zoom" src="img/mosaica-58.jpg" alt="The full Mosaica lowercase alphabet" data-cap="The full Mosaica lowercase alphabet" loading="lazy" decoding="async" style="left:14.35%;top:0%;width:71.3%;height:100%"></div></div>
+<div style="margin-top:max(41.58px,calc(189*var(--ug)))"><section class="tb" style="transform:translateX(calc(1.49*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">DESIGN SOLUTION</h2><p style="margin-top:17px"><span class="ln">The finalized typeface, Mosaica, is a grid</span><span class="ln">based, modular san serif type face.</span></p><p style="margin-top:18px"><span class="ln">Each letter is built geometrically out of</span><span class="ln">squares and/or rectangles using a grid</span><span class="ln">system. All glyphs are constructed around</span><span class="ln">the cross shaped counter and preserve</span><span class="ln">elements of the cross shape counter</span><span class="ln">throughout the typeface for consistency.</span></p><p style="margin-top:18px"><span class="ln">It is suitable for digital displays due to it’s</span><span class="ln">pixel nature or for text on grid-based crafts,</span><span class="ln">such as cross stitching, or mosaic tiling.</span></p></section></div>
+<div style="margin-top:max(38.28px,calc(174*var(--ug)))"><div class="band m" style="aspect-ratio:1512/705;--mc:2"><img class="zoom" src="img/mosaica-32.jpg" alt="Mosaica poster" data-cap="Mosaica poster" loading="lazy" decoding="async" style="left:0%;top:0%;width:57.67%;height:100%"><img class="zoom" src="img/mosaica-36.jpg" alt="“good coffee” in Mosaica as floor tiling" data-cap="“good coffee” in Mosaica as floor tiling" loading="lazy" decoding="async" style="left:59.46%;top:0%;width:40.54%;height:99.86%"></div></div>
+<div style="margin-top:max(61.6px,calc(280*var(--ug)))"><section class="tb" style="transform:translateX(calc(0.9*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">TARGET AUDIENCE</h2><p class="li" style="margin-top:17px"><span class="ln">Technology &amp; Software, Video</span></p><p class="li" style="margin-top:0px"><span class="ln">Game Industry, Energy Companies,</span></p><p class="li" style="margin-top:0px"><span class="ln">Electronic / Techno Music,</span></p><p class="li" style="margin-top:0px"><span class="ln">Switzerland / Swiss Airlines</span></p></section></div>
+<div style="margin-top:max(62.92px,calc(286*var(--ug)))"><div class="band m" style="aspect-ratio:1512/702;--mc:2"><img class="zoom" src="img/mosaica-20.jpg" alt="Mosaica on a “gridlo” T-shirt" data-cap="Mosaica on a “gridlo” T-shirt" loading="lazy" decoding="async" style="left:0%;top:0%;width:40.74%;height:100%"><img class="zoom" src="img/mosaica-16.jpg" alt="“gridlo” energy brand billboard at a wind farm" data-cap="“gridlo” energy brand billboard at a wind farm" loading="lazy" decoding="async" style="left:42.2%;top:0%;width:57.8%;height:100%"></div></div>
+<div style="margin-top:max(66.66px,calc(303*var(--ug)))"><section class="tb" style="transform:translateX(calc(0.36*var(--u)))"><h2 class="lab" style="margin:0;margin-top:0px">SOFTWARE USED</h2><p class="li" style="margin-top:17px"><span class="ln">Adobe Illustrator</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe InDesign</span></p><p class="li" style="margin-top:0px"><span class="ln">Adobe Photoshop</span></p></section></div>
+<div style="margin-top:max(62.26px,calc(283*var(--ug)))"><div class="band m" style="aspect-ratio:1512/702;--mc:2"><img class="zoom" src="img/mosaica-12.jpg" alt="Mosaica on a blood-drive bus" data-cap="Mosaica on a blood-drive bus" loading="lazy" decoding="async" style="left:0%;top:0%;width:67.46%;height:100%"><img class="zoom" src="img/mosaica-8.jpg" alt="Mosaica on Swiss football jerseys" data-cap="Mosaica on Swiss football jerseys" loading="lazy" decoding="async" style="left:68.92%;top:0%;width:31.08%;height:100%"></div></div>
+<div style="height:max(0px,calc(0*var(--ug)))"></div>
+<div class="next"><a href="bayma.html" aria-label="Next project: Bayma">Next Project: Bayma <svg width="41" height="14" viewBox="0 0 41 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7H39.5M33.5 1.5L39.5 7L33.5 12.5"/></svg></a></div>
 </main>
-<footer class="ftr"><nav aria-label="Footer"><a href="index.html" style="top:max(44.1px,calc(63*var(--u)))"><span>Portfolio</span></a><a href="about.html" style="top:max(75.6px,calc(108*var(--u)))"><span>About</span></a><a href="contact.html" style="top:max(106.4px,calc(152*var(--u)))"><span>Contact</span></a></nav><img src="img/monogram.png" alt="" style="top:max(126.48px,calc(204*var(--u)))"><p style="top:max(201.6px,calc(288*var(--u)))">Based in Oakland, California.<br>Born and raised in Montana.</p></footer>
+<footer class="ftr"><nav aria-label="Footer"><a href="index.html">Portfolio</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><img src="img/monogram.png" alt="" width="51" height="86" ><p>Based in Oakland, CA.<span class="br"></span> Born &amp; raised in Montana.</p></footer>
 <script>
 {
 const zs=[...document.querySelectorAll('img.zoom')];
@@ -154,7 +209,13 @@ if(zs.length){
   window.addEventListener('resize',()=>{if(lb.classList.contains('open'))track.scrollLeft=cur*track.clientWidth});
 }
 const h=document.querySelector('.hdr');
-const onS=()=>h.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+const mb=h.querySelector('.mbtn'),dd=h.querySelector('.dd');
+const setDD=o=>{dd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+const onS=()=>{h.classList.toggle('scrolled',scrollY>10)};addEventListener('scroll',onS,{passive:true});onS();
+mb.onclick=e=>{e.stopPropagation();setDD(!dd.classList.contains('open'))};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))setDD(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDD(false)}});
+dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDD(false)));
 }
 </script>
 </body>
